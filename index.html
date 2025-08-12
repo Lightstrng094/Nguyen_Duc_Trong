@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nguyen Duc Trong - Interactive Profile</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #4a6bff;
+            --secondary-color: #ff6b6b;
+            --dark-color: #2c3e50;
+            --light-color: #f8f9fa;
+            --facebook-color: #1877f2;
+            --instagram-color: #e4405f;
+            --zalo-color: #0068ff;
+            --locket-color: #ff4757;
+            --gmail-color: #d44638;
+            --phone-color: #25d366;
+            --bank-color: #28a745;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: white;
+        }
+
+        /* Main container */
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Header section */
+        .header {
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* Content section */
+        .content {
+            padding: 30px;
+        }
+
+        .section {
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            color: white;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+        }
+
+        .section-title i {
+            margin-right: 15px;
+            color: var(--primary-color);
+        }
+
+        /* Social links */
+        .social-links {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 20px;
+        }
+
+        .social-link {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 25px 15px;
+            text-decoration: none;
+            color: white;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            cursor: pointer;
+        }
+
+        .social-link:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-5px);
+        }
+
+        .social-link i {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .social-link span {
+            font-weight: 500;
+        }
+
+        .social-link .fa-facebook { color: var(--facebook-color); }
+        .social-link .fa-instagram { color: var(--instagram-color); }
+        .social-link .fa-comment-dots { color: var(--zalo-color); }
+        .social-link .fa-heart { color: var(--locket-color); }
+        .social-link .fa-envelope { color: var(--gmail-color); }
+        .social-link .fa-phone { color: var(--phone-color); }
+        .social-link .fa-university { color: var(--bank-color); }
+
+        /* Modal styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, rgba(42, 45, 66, 0.9), rgba(44, 62, 80, 0.9));
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            max-width: 450px;
+            width: 90%;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .modal-content h3 {
+            margin-bottom: 25px;
+            color: white;
+            font-size: 1.8rem;
+        }
+
+        .info-text {
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin-bottom: 30px;
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+            word-break: break-all;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .bank-info {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .bank-name {
+            font-size: 1.2rem;
+            color: white;
+            user-select: none;
+            cursor: default;
+        }
+
+        .account-number {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--bank-color);
+            cursor: pointer;
+            padding: 10px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 5px;
+        }
+
+        .email-text { color: var(--gmail-color); }
+        .phone-text { color: var(--phone-color); }
+        .zalo-text { color: var(--zalo-color); }
+        .bank-text { color: var(--bank-color); }
+
+        .modal-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .modal-btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            min-width: 120px;
+        }
+
+        .modal-btn-copy {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .modal-btn-copy:hover {
+            background: #3a5ef0;
+        }
+
+        .modal-btn-close {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .modal-btn-close:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        /* Toast notification */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 15px 30px;
+            border-radius: 50px;
+            z-index: 1100;
+            display: none;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            font-weight: 600;
+        }
+
+        /* Responsive styles */
+        @media (max-width: 768px) {
+            .social-links {
+                grid-template-columns: 1fr 1fr;
+            }
+            
+            .header {
+                padding: 30px 20px;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+            
+            .section-title {
+                font-size: 1.3rem;
+            }
+            
+            .social-link {
+                padding: 20px 10px;
+            }
+            
+            .modal-content {
+                padding: 30px 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .social-links {
+                grid-template-columns: 1fr;
+            }
+            
+            .modal-buttons {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .modal-btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Main container -->
+    <div class="container">
+        <div class="header">
+            <h1>Nguyen Duc Trong</h1>
+            <p>Connect with me through social media</p>
+        </div>
+        
+        <div class="content">
+            <div class="section">
+                <h2 class="section-title"><i class="fas fa-share-alt"></i> My Social Media</h2>
+                <div class="social-links">
+                    <!-- Facebook -->
+                    <a href="https://www.facebook.com/Lights094" class="social-link" target="_blank">
+                        <i class="fab fa-facebook"></i>
+                        <span>Facebook</span>
+                    </a>
+                    
+                    <!-- Instagram -->
+                    <a href="https://www.instagram.com/lightstrng/" class="social-link" target="_blank">
+                        <i class="fab fa-instagram"></i>
+                        <span>Instagram</span>
+                    </a>
+                    
+                    <!-- Zalo -->
+                    <div class="social-link" onclick="showModal('zalo')">
+                        <i class="fas fa-comment-dots"></i>
+                        <span>Zalo</span>
+                    </div>
+                    
+                    <!-- Bank -->
+                    <div class="social-link" onclick="showModal('bank')">
+                        <i class="fas fa-university"></i>
+                        <span>Bank Account</span>
+                    </div>
+                    
+                    <!-- Locket -->
+                    <a href="https://locket.cam/lightstrng" class="social-link" target="_blank">
+                        <i class="fas fa-heart"></i>
+                        <span>Locket</span>
+                    </a>
+                    
+                    <!-- Gmail -->
+                    <div class="social-link" onclick="showModal('gmail')">
+                        <i class="fas fa-envelope"></i>
+                        <span>Gmail</span>
+                    </div>
+                    
+                    <!-- Phone -->
+                    <div class="social-link" onclick="showModal('phone')">
+                        <i class="fas fa-phone"></i>
+                        <span>Phone</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for displaying information -->
+    <div class="modal" id="infoModal">
+        <div class="modal-content">
+            <h3 id="modalTitle">Title</h3>
+            <div id="infoContent">
+                <!-- Content will be inserted here by JavaScript -->
+            </div>
+            <div class="modal-buttons">
+                <button class="modal-btn modal-btn-copy" onclick="copyToClipboard()">Copy</button>
+                <button class="modal-btn modal-btn-close" onclick="closeModal()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast notification -->
+    <div class="toast" id="toast">Copied to clipboard!</div>
+
+    <script>
+        // Contact information
+        const contactInfo = {
+            zalo: {
+                title: "My Zalo Phone Number",
+                text: "094 375 2569",
+                type: "zalo"
+            },
+            gmail: {
+                title: "My Gmail Address",
+                text: "lightstrng094@gmail.com",
+                type: "email"
+            },
+            phone: {
+                title: "My Phone Number",
+                text: "0943752569",
+                type: "phone"
+            },
+            bank: {
+                title: "My Bank Account",
+                bankName: "VIETCOMBANK",
+                accountNumber: "1033337644",
+                type: "bank"
+            }
+        };
+
+        // Show modal function
+        function showModal(type) {
+            const info = contactInfo[type];
+            if (!info) return;
+            
+            document.getElementById('modalTitle').textContent = info.title;
+            const infoContent = document.getElementById('infoContent');
+            
+            // Clear previous content
+            infoContent.innerHTML = '';
+            
+            if (type === 'bank') {
+                // Special display for bank info
+                const bankDiv = document.createElement('div');
+                bankDiv.className = 'bank-info';
+                
+                const bankName = document.createElement('div');
+                bankName.className = 'bank-name';
+                bankName.textContent = info.bankName;
+                
+                const accountNumber = document.createElement('div');
+                accountNumber.className = 'account-number bank-text';
+                accountNumber.textContent = info.accountNumber;
+                accountNumber.onclick = function() {
+                    copyToClipboard(info.accountNumber);
+                };
+                
+                bankDiv.appendChild(bankName);
+                bankDiv.appendChild(accountNumber);
+                infoContent.appendChild(bankDiv);
+                
+                // Hide copy button for bank info (we'll use direct click on account number)
+                document.querySelector('.modal-btn-copy').style.display = 'none';
+            } else {
+                // Normal display for other info
+                const infoText = document.createElement('div');
+                infoText.className = `info-text ${info.type}-text`;
+                infoText.textContent = info.text;
+                infoText.id = 'infoText'; // Needed for copy function
+                infoContent.appendChild(infoText);
+                
+                // Show copy button
+                document.querySelector('.modal-btn-copy').style.display = 'block';
+            }
+            
+            document.getElementById('infoModal').style.display = 'flex';
+        }
+
+        // Close modal function
+        function closeModal() {
+            document.getElementById('infoModal').style.display = 'none';
+        }
+
+        // Copy to clipboard function
+        function copyToClipboard(text) {
+            const textToCopy = text || document.getElementById('infoText').innerText;
+            navigator.clipboard.writeText(textToCopy.replace(/\s/g, '')).then(function() {
+                // Show toast notification
+                const toast = document.getElementById('toast');
+                toast.textContent = `Copied to clipboard!`;
+                toast.style.display = 'block';
+                setTimeout(function() {
+                    toast.style.display = 'none';
+                }, 2000);
+            });
+        }
+
+        // Close when clicking outside modal
+        window.onclick = function(event) {
+            if (event.target === document.getElementById('infoModal')) {
+                closeModal();
+            }
+        };
+    </script>
+</body>
+</html>
